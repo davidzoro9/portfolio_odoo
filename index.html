@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Odoo Expert - Architecte ERP & Développeur Lead</title>
+    <meta name="description" content="Découvrez le portfolio d'un Expert Odoo & Architecte ERP. Plus de 30 projets d'intégration, de migration, de modules personnalisés (v12 à v18) et de connecteurs API.">
+    <meta name="keywords" content="Odoo, Développeur Odoo, Expert Odoo, Architecte ERP, OWL, Python Odoo, QWeb, Migration Odoo, POS, MRP, KSA ZATCA">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background mesh decorations -->
+    <div class="mesh-bg"></div>
+    <div class="mesh-glow-1"></div>
+    <div class="mesh-glow-2"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-accent">&lt;</span>Odoo<span class="logo-text">Expert</span><span class="logo-accent">/&gt;</span>
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#accueil" class="nav-link active">Accueil</a>
+                <a href="#projets" class="nav-link">Projets</a>
+                <a href="#competences" class="nav-link">Compétences</a>
+                <a href="#configurateur" class="nav-link">Simulateur</a>
+                <a href="#temoignages" class="nav-link">Témoignages</a>
+                <a href="#contact" class="nav-link contact-btn-nav">Me contacter</a>
+            </nav>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="accueil" class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge-status">
+                        <span class="pulse-dot"></span> Disponible pour missions complexes
+                    </div>
+                    <h1>Architecte ERP &amp; <span class="gradient-text">Expert Odoo Lead</span></h1>
+                    <p class="hero-subtitle">
+                        Spécialiste de la conception de modules sur mesure, d'intégrations d'API critiques, de migrations de bases de données volumineuses et de développement d'applications front-end modernes en OWL.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#projets" class="btn btn-primary">Explorer les 33 projets</a>
+                        <a href="#configurateur" class="btn btn-secondary">Simuler votre architecture</a>
+                    </div>
+                </div>
+
+                <!-- Hero Stats -->
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-num" data-val="33">33</div>
+                        <div class="stat-label">Projets Odoo Déployés</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" data-val="8">8+</div>
+                        <div class="stat-label">Années d'Expérience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" data-val="100">100%</div>
+                        <div class="stat-label">Taux de Réussite</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" data-val="50">50K+</div>
+                        <div class="stat-label">Lignes Python / OWL</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Grid Section -->
+        <section id="projets" class="projects-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Catalogue de Projets <span class="counter-badge" id="project-count">33</span></h2>
+                    <p>Découvrez mes réalisations classées par domaines d'application et versions du framework Odoo.</p>
+                </div>
+
+                <!-- Filters Control -->
+                <div class="filter-wrapper">
+                    <!-- Search Bar -->
+                    <div class="search-box">
+                        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input type="text" id="project-search" placeholder="Rechercher par technologie, fonctionnalité, version, module (ex: Gantt, Stripe, v17)...">
+                    </div>
+
+                    <!-- Category Filters -->
+                    <div class="filter-group">
+                        <span class="filter-label">Catégories :</span>
+                        <div class="filter-buttons" id="category-filters">
+                            <button class="filter-btn active" data-category="all">Tous</button>
+                            <button class="filter-btn" data-category="module">Modules sur mesure</button>
+                            <button class="filter-btn" data-category="api">Intégrations API</button>
+                            <button class="filter-btn" data-category="portal">Web &amp; E-commerce</button>
+                            <button class="filter-btn" data-category="bi">BI &amp; QWeb</button>
+                            <button class="filter-btn" data-category="sys">Performance &amp; DevOps</button>
+                            <button class="filter-btn" data-category="accounting">Compta &amp; Fiscalité</button>
+                        </div>
+                    </div>
+
+                    <!-- Odoo Version Filters -->
+                    <div class="filter-group">
+                        <span class="filter-label">Versions Odoo :</span>
+                        <div class="filter-buttons" id="version-filters">
+                            <button class="filter-btn active" data-version="all">Toutes</button>
+                            <button class="filter-btn" data-version="v18">Odoo 18</button>
+                            <button class="filter-btn" data-version="v17">Odoo 17</button>
+                            <button class="filter-btn" data-version="v16">Odoo 16</button>
+                            <button class="filter-btn" data-version="v15-14">Odoo 15 - 14</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid projects -->
+                <div class="projects-grid" id="projects-grid">
+                    <!-- Dynamic rendering via JS -->
+                </div>
+                
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state">
+                    <p>Aucun projet ne correspond à votre recherche. Essayez d'autres mots-clés ou réinitialisez les filtres.</p>
+                    <button class="btn btn-secondary btn-sm" id="reset-filters">Réinitialiser les filtres</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills / Architecture Section -->
+        <section id="competences" class="skills-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Expertise Technique Odoo</h2>
+                    <p>Un ensemble de compétences poussées pour concevoir des architectures résilientes et des modules maintenables.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- Python & ORM -->
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            </div>
+                            <h3>Python &amp; Odoo ORM</h3>
+                        </div>
+                        <p>Écriture de modèles, héritage d'objets (protoype/délégation), API constraints, compute fields optimisés (precompute), overrides complexes et wizards.</p>
+                        <div class="skill-bar-container">
+                            <div class="skill-bar-progress" style="width: 95%;"></div>
+                            <span class="skill-bar-percent">95%</span>
+                        </div>
+                    </div>
+
+                    <!-- OWL -->
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                            </div>
+                            <h3>OWL (Odoo Web Library)</h3>
+                        </div>
+                        <p>Développement de composants front-end réactifs, intégration d'onglets personnalisés dans le backend Odoo, widgets Kanban interactifs et patchs JS.</p>
+                        <div class="skill-bar-container">
+                            <div class="skill-bar-progress" style="width: 88%;"></div>
+                            <span class="skill-bar-percent">88%</span>
+                        </div>
+                    </div>
+
+                    <!-- QWeb & XML -->
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                            </div>
+                            <h3>XML Views &amp; QWeb Reports</h3>
+                        </div>
+                        <p>Conception de formulaires, arbres dynamiques, vues graphiques, pivot, calendrier et construction de rapports PDF personnalisés via QWeb Engine.</p>
+                        <div class="skill-bar-container">
+                            <div class="skill-bar-progress" style="width: 92%;"></div>
+                            <span class="skill-bar-percent">92%</span>
+                        </div>
+                    </div>
+
+                    <!-- DB & PostgreSQL -->
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+                            </div>
+                            <h3>Bases de données &amp; PostgreSQL</h3>
+                        </div>
+                        <p>Optimisation de requêtes SQL complexes, indexation, gestion des verrous (locking issues), audits de performances de requêtes et scripts d'import massifs.</p>
+                        <div class="skill-bar-container">
+                            <div class="skill-bar-progress" style="width: 90%;"></div>
+                            <span class="skill-bar-percent">90%</span>
+                        </div>
+                    </div>
+
+                    <!-- API / Connectors -->
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                            </div>
+                            <h3>Intégrations Webhook &amp; Connecteurs API</h3>
+                        </div>
+                        <p>Création de contrôleurs Odoo (Routing controllers) pour exposer des services REST ou écouter des webhooks, et appels RPC (XML-RPC / JSON-RPC).</p>
+                        <div class="skill-bar-container">
+                            <div class="skill-bar-progress" style="width: 94%;"></div>
+                            <span class="skill-bar-percent">94%</span>
+                        </div>
+                    </div>
+
+                    <!-- DevOps & Deployment -->
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                            </div>
+                            <h3>DevOps &amp; Infrastructure</h3>
+                        </div>
+                        <p>Déploiement conteneurisé (Docker), orchestration Kubernetes, équilibrage de charge Nginx, configurations multi-workers et pipelines de CI/CD (GitHub Actions).</p>
+                        <div class="skill-bar-container">
+                            <div class="skill-bar-progress" style="width: 85%;"></div>
+                            <span class="skill-bar-percent">85%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Playground / Odoo Configurator Section -->
+        <section id="configurateur" class="config-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Simulateur d'Architecture Odoo</h2>
+                    <p>Sélectionnez vos besoins métier et obtenez instantanément une simulation d'architecture logicielle avec une estimation de charge.</p>
+                </div>
+
+                <div class="configurator-container">
+                    <!-- Left: Options Panel -->
+                    <div class="config-panel">
+                        <h3>1. Choisissez vos Applications de Base</h3>
+                        <div class="module-selector-grid">
+                            <label class="module-checkbox-card">
+                                <input type="checkbox" data-price="5" data-time="3" value="CRM" checked disabled>
+                                <span class="checkmark-card">
+                                    <strong>CRM / Ventes</strong>
+                                    <span class="card-desc">Gestion des leads et des devis clients</span>
+                                    <span class="card-badge-core">Recommandé</span>
+                                </span>
+                            </label>
+
+                            <label class="module-checkbox-card">
+                                <input type="checkbox" data-price="8" data-time="5" value="Facturation" id="mod-billing">
+                                <span class="checkmark-card">
+                                    <strong>Comptabilité &amp; Factures</strong>
+                                    <span class="card-desc">Rapprochement bancaire, écritures automatiques</span>
+                                </span>
+                            </label>
+
+                            <label class="module-checkbox-card">
+                                <input type="checkbox" data-price="10" data-time="6" value="Inventory" id="mod-inventory">
+                                <span class="checkmark-card">
+                                    <strong>Inventaire &amp; Achats</strong>
+                                    <span class="card-desc">Stock double-entrée, traçabilité et réassorts</span>
+                                </span>
+                            </label>
+
+                            <label class="module-checkbox-card">
+                                <input type="checkbox" data-price="12" data-time="8" value="MRP" id="mod-mrp">
+                                <span class="checkmark-card">
+                                    <strong>Production (MRP)</strong>
+                                    <span class="card-desc">Nomenclature, ordres de fabrication, ordres de travail</span>
+                                </span>
+                            </label>
+
+                            <label class="module-checkbox-card">
+                                <input type="checkbox" data-price="9" data-time="6" value="Ecommerce" id="mod-ecom">
+                                <span class="checkmark-card">
+                                    <strong>E-commerce &amp; Site Web</strong>
+                                    <span class="card-desc">Boutique en ligne intégrée avec tunnel de paiement</span>
+                                </span>
+                            </label>
+
+                            <label class="module-checkbox-card">
+                                <input type="checkbox" data-price="7" data-time="4" value="HR" id="mod-hr">
+                                <span class="checkmark-card">
+                                    <strong>Ressources Humaines</strong>
+                                    <span class="card-desc">Présences, notes de frais, contrats et congés</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <h3>2. Choisissez les Services &amp; Développements sur Mesure</h3>
+                        <div class="custom-features-list">
+                            <label class="feature-row">
+                                <input type="checkbox" data-price="15" data-time="10" value="API" id="feat-api">
+                                <span class="custom-chk"></span>
+                                <div>
+                                    <strong>Connecteurs d'API Externes (REST/JSON-RPC)</strong>
+                                    <p>Intégration bidirectionnelle avec des outils tiers (CRM, Transporteurs, Marketing).</p>
+                                </div>
+                            </label>
+
+                            <label class="feature-row">
+                                <input type="checkbox" data-price="10" data-time="6" value="OWL-Widget" id="feat-owl">
+                                <span class="custom-chk"></span>
+                                <div>
+                                    <strong>Widgets Front-End &amp; UI en OWL</strong>
+                                    <p>Vues interactives spécifiques et composants UI avancés (Gantt sur-mesure, Drag&amp;Drop).</p>
+                                </div>
+                            </label>
+
+                            <label class="feature-row">
+                                <input type="checkbox" data-price="12" data-time="8" value="K8s-Deploy" id="feat-devops">
+                                <span class="custom-chk"></span>
+                                <div>
+                                    <strong>Déploiement Cloud Scalable (Docker / Kubernetes)</strong>
+                                    <p>Mise en place d'une infrastructure avec cache Redis, base de données distribuée et CI/CD.</p>
+                                </div>
+                            </label>
+                            
+                            <label class="feature-row">
+                                <input type="checkbox" data-price="8" data-time="4" value="Migration" id="feat-migration">
+                                <span class="custom-chk"></span>
+                                <div>
+                                    <strong>Migration de données historiques</strong>
+                                    <p>Nettoyage, mapping et injection sécurisée de vos anciennes bases de données ERP.</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Right: Dynamic Architecture Blueprint & Estimate Summary -->
+                    <div class="config-results-card">
+                        <div class="results-header">
+                            <h3>Architecture Estimée</h3>
+                            <span class="system-status"><span class="pulse-dot"></span> Prêt</span>
+                        </div>
+                        
+                        <div class="blueprint-graphic">
+                            <!-- Visual box layout representing dynamic architecture layers -->
+                            <div class="layer client-layer">
+                                <div class="layer-title">Client / Interface</div>
+                                <div class="layer-boxes" id="bp-ui-layer">
+                                    <span class="bp-box">Odoo Backend UI</span>
+                                </div>
+                            </div>
+                            
+                            <div class="layer app-layer">
+                                <div class="layer-title">Serveur Applicatif (Odoo Core &amp; Addons)</div>
+                                <div class="layer-boxes" id="bp-app-layer">
+                                    <span class="bp-box">Base CRM</span>
+                                </div>
+                            </div>
+                            
+                            <div class="layer db-layer">
+                                <div class="layer-title">Couche Stockage / Cache</div>
+                                <div class="layer-boxes" id="bp-db-layer">
+                                    <span class="bp-box">PostgreSQL DB</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="estimation-summary">
+                            <div class="est-item">
+                                <span class="est-label">Modules Odoo activés :</span>
+                                <span class="est-value" id="est-modules-count">1</span>
+                            </div>
+                            <div class="est-item">
+                                <span class="est-label">Charge estimée (Hommes-Jours) :</span>
+                                <span class="est-value highlight" id="est-time">3 jours</span>
+                            </div>
+                            <div class="est-item">
+                                <span class="est-label">Degré de complexité d'intégration :</span>
+                                <span class="est-value" id="est-complexity">Simple (Configuration standard)</span>
+                            </div>
+                            <div class="est-item">
+                                <span class="est-label">Estimation indicative (H.T.) :</span>
+                                <span class="est-value price" id="est-price">1 500 €</span>
+                            </div>
+                        </div>
+
+                        <div class="results-actions">
+                            <button class="btn btn-primary btn-block" id="prefill-contact-config">Valider cette architecture &amp; en discuter</button>
+                            <p class="disclaimer">*Cette estimation est fournie à titre indicatif sur la base d'une moyenne de complexité.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="temoignages" class="testimonials-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Retours d'Expérience Client</h2>
+                    <p>Ce qu'en disent les directeurs logistiques, financiers et directeurs généraux des projets menés.</p>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testi-rating">★★★★★</div>
+                        <p class="testi-text">"L'intégration d'un planificateur Gantt sur-mesure pour notre usine de production a transformé notre logistique. Un code propre et une écoute parfaite."</p>
+                        <div class="testi-author">
+                            <strong>Marc L.</strong>
+                            <span>Directeur Industriel, SteelCorp</span>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testi-rating">★★★★★</div>
+                        <p class="testi-text">"La mise en place de la facturation électronique certifiée en Arabie Saoudite (ZATCA phase 2) s'annonçait comme un cauchemar technique. Tout a été livré et audité sans accroc."</p>
+                        <div class="testi-author">
+                            <strong>Fahad A.</strong>
+                            <span>CFO, Gulf Retail Systems</span>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testi-rating">★★★★★</div>
+                        <p class="testi-text">"Migration de Odoo v14 à Odoo v17 Enterprise de plus de 450 Go de données de vente. Moins de 2h d'interruption de service pendant la bascule finale."</p>
+                        <div class="testi-author">
+                            <strong>Hélène R.</strong>
+                            <span>DSI, Global Distribution SA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Travaillons Ensemble</h2>
+                    <p>Une question sur un projet de développement Odoo ou besoin d'une expertise technique sur votre système actuel ?</p>
+                </div>
+
+                <div class="contact-layout">
+                    <!-- Contact Info -->
+                    <div class="contact-info">
+                        <h3>Informations de contact</h3>
+                        <p>N'hésitez pas à me joindre directement pour échanger sur vos architectures ERP.</p>
+                        
+                        <div class="info-list">
+                            <div class="info-item">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                <span>contact@odooexpert.example.com</span>
+                            </div>
+                            <div class="info-item">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <span>Paris, France / Télétravail international</span>
+                            </div>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="#" class="social-btn" aria-label="GitHub">GitHub</a>
+                            <a href="#" class="social-btn" aria-label="LinkedIn">LinkedIn</a>
+                        </div>
+                        
+                        <div class="resume-wrapper">
+                            <a href="#" class="btn btn-secondary btn-sm" id="download-cv-btn">Télécharger mon CV (PDF)</a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="contact-form-container">
+                        <form id="contact-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="form-name">Nom complet</label>
+                                    <input type="text" id="form-name" required placeholder="Votre nom">
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-email">Email</label>
+                                    <input type="email" id="form-email" required placeholder="nom@entreprise.com">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="form-subject">Sujet de votre demande</label>
+                                <input type="text" id="form-subject" required placeholder="Ex: Projet d'implémentation Odoo v18">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-message">Message / Spécifications du projet</label>
+                                <textarea id="form-message" rows="5" required placeholder="Décrivez votre besoin métier, les applications concernées et les délais souhaités..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">Envoyer ma demande</button>
+                        </form>
+                        <div class="form-success-msg" id="form-success-msg">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Message envoyé avec succès ! Je vous recontacterai sous 24 heures.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <p>&copy; 2026 Alexandre Dupont - Spécialiste &amp; Développeur Expert Odoo. Tous droits réservés.</p>
+            <p class="footer-sub">Propulsé par OWL, HTML5, CSS3 et JavaScript natif.</p>
+        </div>
+    </footer>
+
+    <!-- Details Modal -->
+    <div class="modal-overlay" id="project-modal" aria-hidden="true" role="dialog">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close" aria-label="Fermer le modal">&times;</button>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Content injected dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
