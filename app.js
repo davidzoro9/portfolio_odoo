@@ -1760,7 +1760,7 @@ function initContactForm() {
     if (cvBtn) {
         cvBtn.addEventListener("click", (e) => {
             e.preventDefault();
-            alert("Téléchargement du CV d'Alexandre Dupont (Simulé en PDF).");
+            alert("Téléchargement du CV de David Zorom (Simulé en PDF).");
         });
     }
 }
