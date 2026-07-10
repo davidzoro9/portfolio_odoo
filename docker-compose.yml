@@ -1,6 +1,7 @@
 version: '3.8'
 
 services:
+  # 1. Static Odoo Portfolio Website (Port 8080)
   portfolio-odoo:
     build:
       context: .
@@ -10,6 +11,7 @@ services:
       - "8080:80"
     restart: unless-stopped
 
+  # 2. Angular Advanced Projects Showcase (Port 4200)
   angular-showcase:
     build:
       context: ../angular_projets
@@ -18,3 +20,56 @@ services:
     ports:
       - "4200:80"
     restart: unless-stopped
+
+  # 3. PostgreSQL Database for Local Odoo Server
+  db:
+    image: postgres:15
+    container_name: odoo_postgres_db
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD=odoo
+      - POSTGRES_USER=odoo
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # 4. Local Odoo 17 Server loaded with all your 20+ custom apps (Port 8069)
+  odoo-server:
+    image: odoo:17.0
+    container_name: local_odoo_instance
+    ports:
+      - "8069:8069"
+    depends_on:
+      - db
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+      # Mount all Odoo project directories to extra-addons
+      - ./projet_01_integration_odoo_moodle_lms:/mnt/extra-addons/projet_01_integration_odoo_moodle_lms
+      - ./projet_02_routage_d_agv_en_entrepot_iot:/mnt/extra-addons/projet_02_routage_d_agv_en_entrepot_iot
+      - ./projet_03_connecteur_multi_transporteurs_global:/mnt/extra-addons/projet_03_connecteur_multi_transporteurs_global
+      - ./projet_04_moteur_de_facturation_d_abonnement:/mnt/extra-addons/projet_04_moteur_de_facturation_d_abonnement
+      - ./projet_05_terminal_pos_restaurant_sur_tablette:/mnt/extra-addons/projet_05_terminal_pos_restaurant_sur_tablette
+      - ./projet_06_facturation_electronique_zatca_ksa:/mnt/extra-addons/projet_06_facturation_electronique_zatca_ksa
+      - ./projet_07_planificateur_ordonnancement_gantt_mrp:/mnt/extra-addons/projet_07_planificateur_ordonnancement_gantt_mrp
+      - ./projet_08_gestion_immobiliere_amp_location:/mnt/extra-addons/projet_08_gestion_immobiliere_amp_location
+      - ./projet_09_integration_stripe_e_commerce_premium:/mnt/extra-addons/projet_09_integration_stripe_e_commerce_premium
+      - ./projet_10_calculateur_de_commission_de_vente:/mnt/extra-addons/projet_10_calculateur_de_commission_de_vente
+      - ./projet_11_systeme_de_gestion_clinique_hospitaliere:/mnt/extra-addons/projet_11_systeme_de_gestion_clinique_hospitaliere
+      - ./projet_12_moteur_de_recherche_elasticsearch_e_commerce:/mnt/extra-addons/projet_12_moteur_de_recherche_elasticsearch_e_commerce
+      - ./projet_13_planificateur_de_maintenance_d_actifs_iot:/mnt/extra-addons/projet_13_planificateur_de_maintenance_d_actifs_iot
+      - ./projet_14_portail_candidat_rh_interactif:/mnt/extra-addons/projet_14_portail_candidat_rh_interactif
+      - ./projet_15_connecteur_shopify_bi_directionnel:/mnt/extra-addons/projet_15_connecteur_shopify_bi_directionnel
+      - ./projet_16_editeur_visuel_de_rapports_qweb:/mnt/extra-addons/projet_16_editeur_visuel_de_rapports_qweb
+      - ./projet_17_anonymiseur_de_base_de_donnees_rgpd:/mnt/extra-addons/projet_17_anonymiseur_de_base_de_donnees_rgpd
+      - ./projet_19_connecteur_odata_powerbi_odoo:/mnt/extra-addons/projet_19_connecteur_odata_powerbi_odoo
+      - ./projet_31_deploiement_odoo_kubernetes_haute_disponibilite:/mnt/extra-addons/projet_31_deploiement_odoo_kubernetes_haute_disponibilite
+      - ./projet-gestion_mission:/mnt/extra-addons/projet-gestion_mission
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo
+    restart: unless-stopped
+
+volumes:
+  odoo-db-data:
+  odoo-web-data:
