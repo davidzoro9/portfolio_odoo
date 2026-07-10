@@ -11,6 +11,7 @@ const PROJECTS_DATA = [
         impact: "+90% Vitesse",
         impactLabel: "Gain opérationnel",
         tags: ["Python", "JSON-RPC", "Moodle API", "Sync Queue"],
+        githubFolder: "projet_01_integration_odoo_moodle_lms",
         problem: "Une école d'ingénieurs gérait manuellement les inscriptions de 2000 étudiants sur Moodle puis générait les factures séparément dans Odoo, créant de nombreuses erreurs de facturation et des accès tardifs aux cours.",
         solution: "Développement d'un connecteur d'API Odoo écoutant les webhooks Moodle. Dès qu'un étudiant est inscrit ou complète un cours, Odoo met à jour sa fiche contact, crée la facture associée et génère des relances automatiques.",
         results: [
@@ -49,6 +50,7 @@ const PROJECTS_DATA = [
         impact: "-40% Trajets",
         impactLabel: "Gain de temps picking",
         tags: ["Inventory", "IoT", "WebSockets", "Python Async"],
+        githubFolder: "projet_02_routage_d_agv_en_entrepot_iot",
         problem: "Les préparateurs de commande dans un entrepôt de 15 000 m² passaient 60% de leur temps à marcher. Les robots de transport de bacs (AGV) n'étaient pas synchronisés avec les priorités de commandes d'Odoo.",
         solution: "Création d'un module d'ordonnancement connecté en WebSockets. Odoo calcule le meilleur chemin de picking (algorithme de Dijkstra) et distribue les ordres de transfert directement aux robots AGV les plus proches.",
         results: [
@@ -82,6 +84,7 @@ const PROJECTS_DATA = [
         impact: "Zéro Saisie",
         impactLabel: "Processus automatique",
         tags: ["Shipping", "REST API", "XML", "PDF generation"],
+        githubFolder: "projet_03_connecteur_multi_transporteurs_global",
         problem: "Une boutique e-commerce devait ressaisir manuellement l'adresse de chaque client sur les portails de 4 transporteurs différents pour éditer les étiquettes colis.",
         solution: "Développement d'un module de livraison abstrait unifiant les requêtes API SOAP/REST de chaque transporteur. Génération d'étiquettes PDF intégrée aux transferts d'entrepôt Odoo.",
         results: [
@@ -116,6 +119,7 @@ const PROJECTS_DATA = [
         impact: "100% Automatique",
         impactLabel: "Facturation mensuelle",
         tags: ["Accounting", "Subscription", "Cron Job", "SQL Optimization"],
+        githubFolder: "projet_04_moteur_de_facturation_d_abonnement",
         problem: "Un éditeur SaaS facturait ses clients selon un mix d'abonnements fixes et d'appels API variables (pay-as-you-go) nécessitant des calculs manuels complexes tous les mois.",
         solution: "Implémentation d'un moteur d'abonnements liant les compteurs d'usage externes à Odoo. Une tâche planifiée (cron) calcule automatiquement le prorata temporis et génère les factures et prélèvements SEPA.",
         results: [
@@ -156,6 +160,7 @@ const PROJECTS_DATA = [
         impact: "-20% Attente",
         impactLabel: "Temps de service",
         tags: ["OWL", "Point of Sale", "JavaScript", "PWA"],
+        githubFolder: "projet_05_terminal_pos_restaurant_sur_tablette",
         problem: "Les serveurs d'un grand restaurant devaient retourner à la caisse centrale pour saisir chaque commande de table, ralentissant la fluidité du service.",
         solution: "Conception d'une application POS ultra-légère en OWL (Odoo Web Library) fonctionnant en mode déconnecté (PWA) sur tablettes tactiles, avec routage automatique des plats vers les imprimantes de cuisine.",
         results: [
@@ -196,6 +201,7 @@ export class RestaurantOrderPad extends Component {
         impact: "100% Conforme",
         impactLabel: "Audit fiscal validé",
         tags: ["Accounting", "Localization", "Cryptography", "XML Signing"],
+        githubFolder: "projet_06_facturation_electronique_zatca_ksa",
         problem: "La législation saoudienne exige des factures signées cryptographiquement avec clé privée et soumises en temps réel via API gouvernementale sous peine d'amendes lourdes.",
         solution: "Création d'un module de localisation étendant la comptabilité Odoo. Il génère les balises XML UBL 2.1 requises, signe le document avec l'algorithme ECDSA-SHA256, l'envoie à la sandbox gouvernementale et intègre le QR code de validation.",
         results: [
@@ -228,7 +234,8 @@ export class RestaurantOrderPad extends Component {
         impact: "+25% Productivité",
         impactLabel: "Taux de charge machines",
         tags: ["MRP", "Gantt Chart", "OWL", "Drag & Drop"],
-        problem: "Les responsables de production utilisaient des feuilles Excel géantes pour planifier l'utilisation des machines, provoquant des goulots d'entranglement réguliers.",
+        githubFolder: "projet_07_planificateur_ordonnancement_gantt_mrp",
+        problem: "Les responsables de production utilisaient des feuilles Excel géantes pour planifier l'utilisation des machines, provoquant des goulots d'étranglement réguliers.",
         solution: "Développement d'un composant de Gantt interactif en OWL connecté en temps réel aux ordres de travail (workorders) d'Odoo. Permet la réassignation des machines et des opérateurs par simple glisser-déposer.",
         results: [
             "Optimisation du taux de charge des machines de 25%",
@@ -263,6 +270,7 @@ export class MrpGanttRenderer extends Component {
         impact: "-80% Impayés",
         impactLabel: "Taux de retard",
         tags: ["Real Estate", "Custom Module", "Cron Jobs", "Mail Templates"],
+        githubFolder: "projet_08_gestion_immobiliere_amp_location",
         problem: "Un gestionnaire de 400 appartements oubliait régulièrement d'appliquer les indexations de loyers et de réclamer les charges de copropriété.",
         solution: "Création d'un module de gestion immobilière dédié intégrant la fiche technique des lots, le calcul automatique d'indexation annuelle (IRL) et un système d'envoi automatique d'avis d'échéance par e-mail.",
         results: [
@@ -296,6 +304,7 @@ export class MrpGanttRenderer extends Component {
         impact: "+15% Conversion",
         impactLabel: "Panier d'achat",
         tags: ["Stripe API", "E-commerce", "JavaScript", "Security"],
+        githubFolder: "projet_09_integration_stripe_e_commerce_premium",
         problem: "La passerelle de paiement standard d'Odoo redirigeait les utilisateurs vers une page externe peu rassurante, augmentant le taux d'abandon de panier.",
         solution: "Intégration directe de Stripe Payment Element dans le flux de checkout Odoo, gérant de manière asynchrone la validation de paiement sans rechargement de page.",
         results: [
@@ -329,7 +338,8 @@ export class MrpGanttRenderer extends Component {
         impact: "Zéro Litige",
         impactLabel: "Avec les commerciaux",
         tags: ["Sales", "Commissions", "HR", "Reporting"],
-        problem: "Les commissions des 30 commerciaux de l'entreprise étaient gérées sous Excel. Il y avait en moyenne 15% de litiges mensuels à cause de règles de calcul complexes dépendantes des remises accordées.",
+        githubFolder: "projet_10_calculateur_de_commission_de_vente",
+        problem: "Les commissions des 30 commerciaux de l'entreprise étaient gérées sous Excel. Il y avaient en moyenne 15% de litiges mensuels à cause de règles de calcul complexes dépendantes des remises accordées.",
         solution: "Développement d'un module de commissionnement basé sur les écritures comptables lettrées. Odoo attribue la commission uniquement lorsque la facture est marquée comme payée, en déduisant les remises exceptionnelles.",
         results: [
             "Suppression totale des erreurs de calcul de commissions",
@@ -364,6 +374,7 @@ export class MrpGanttRenderer extends Component {
         impact: "+35% Consultations",
         impactLabel: "Capacité d'accueil",
         tags: ["Healthcare", "OWL Calendar", "HIPAA Compliance", "Custom UI"],
+        githubFolder: "projet_11_systeme_de_gestion_clinique_hospitaliere",
         problem: "Une clinique privée utilisait 3 logiciels différents pour les dossiers médicaux, la facturation et les agendas des médecins, entraînant des pertes d'informations et des retards.",
         solution: "Création d'une suite médicale complète sous Odoo. Les médecins saisissent les ordonnances via un widget réactif OWL, qui envoie automatiquement les prescriptions à la pharmacie de la clinique et génère l'acte en facturation.",
         results: [
@@ -404,6 +415,7 @@ export class MrpGanttRenderer extends Component {
         impact: "0.05s Recherche",
         impactLabel: "Temps de réponse",
         tags: ["Elasticsearch", "E-commerce", "Performance", "Query Optimization"],
+        githubFolder: "projet_12_moteur_de_recherche_elasticsearch_e_commerce",
         problem: "La recherche native d'Odoo prenait plus de 8 secondes sur le site e-commerce en raison du grand nombre d'articles et d'attributs de variantes.",
         solution: "Mise en place d'un index Elasticsearch externe synchronisé en temps réel avec les écritures du modèle `product.template` via l'ORM Odoo.",
         results: [
@@ -444,6 +456,7 @@ export class MrpGanttRenderer extends Component {
         impact: "-30% Pannes",
         impactLabel: "Arrêt de production",
         tags: ["Maintenance", "IoT Box", "Python", "Predictive maintenance"],
+        githubFolder: "projet_13_planificateur_de_maintenance_d_actifs_iot",
         problem: "Les pannes soudaines de machines d'assemblage causaient des pertes financières majeures. La maintenance était planifiée de manière calendaire et non sur l'usure réelle.",
         solution: "Raccordement de boîtiers IoT Odoo aux automates des machines pour compter les cycles de fonctionnement réels. Odoo génère automatiquement un ordre de maintenance préventive dès qu'un capteur dépasse son seuil limite.",
         results: [
@@ -479,6 +492,7 @@ export class MrpGanttRenderer extends Component {
         impact: "+50% Candidatures",
         impactLabel: "Volume reçu",
         tags: ["Recruitment", "Portal", "Bootstrap", "Python Controllers"],
+        githubFolder: "projet_14_portail_candidat_rh_interactif",
         problem: "Le processus de recrutement manquait d'interactivité. Les candidats devaient envoyer leurs pièces justificatives par e-mail au fil de l'eau, saturant les boîtes de réception des RH.",
         solution: "Création d'un espace sécurisé 'Portail Candidat' dans Odoo Website. Les candidats y voient le statut de leur candidature en direct (entretien, test, offre) et y téléchargent leurs documents directement reliés au document management d'Odoo.",
         results: [
@@ -506,6 +520,7 @@ export class MrpGanttRenderer extends Component {
         impact: "0 Erreur Stock",
         impactLabel: "Vente hors stock évitée",
         tags: ["Shopify API", "Webhooks", "JSON", "Inventory Sync"],
+        githubFolder: "projet_15_connecteur_shopify_bi_directionnel",
         problem: "Un marchand e-commerce vendant sur Shopify vendait régulièrement des articles hors stock car les ventes physiques en magasin n'étaient synchronisées dans Shopify qu'une fois par jour.",
         solution: "Développement d'un connecteur asynchrone utilisant l'API REST de Shopify et des webhooks pour notifier instantanément Odoo lors d'une commande en ligne, et vice-versa pour les mouvements de stock physiques.",
         results: [
@@ -540,6 +555,7 @@ export class MrpGanttRenderer extends Component {
         impact: "+70% Autonomie",
         impactLabel: "Équipes administratives",
         tags: ["XML Parser", "JS WYSIWYG", "QWeb", "Report Customizer"],
+        githubFolder: "projet_16_editeur_visuel_de_rapports_qweb",
         problem: "La moindre modification de mise en page sur une facture PDF (changement de couleur, ajout d'un champ) nécessitait l'intervention d'un développeur pour modifier les templates XML QWeb.",
         solution: "Développement d'un éditeur visuel drag-and-drop en JavaScript. Les administrateurs modifient visuellement les blocs et le module convertit ces actions en héritages de vues XML Odoo valides en arrière-plan.",
         results: [
@@ -572,6 +588,7 @@ export class MrpGanttRenderer extends Component {
         impact: "100% Conforme",
         impactLabel: "RGPD Staging",
         tags: ["GDPR", "PostgreSQL", "Data Scrubbing", "Security"],
+        githubFolder: "projet_17_anonymiseur_de_base_de_donnees_rgpd",
         problem: "Pour débugger en staging, les développeurs utilisaient des sauvegardes réelles de la production, exposant des données sensibles de clients (téléphones, e-mails, adresses) en violation du RGPD.",
         solution: "Développement d'un script d'anonymisation PostgreSQL très performant (Data Scrubbing). Il remplace toutes les données personnelles par des données factices (via des bibliothèques de génération de données) lors des restaurations.",
         results: [
@@ -600,6 +617,7 @@ export class MrpGanttRenderer extends Component {
         impact: "1 Clic Sync",
         impactLabel: "Tableaux financiers rafraîchis",
         tags: ["PowerBI", "OData API", "Business Intelligence", "Web Controllers"],
+        githubFolder: "projet_19_connecteur_odata_powerbi_odoo",
         problem: "Le directeur financier devait exporter manuellement des fichiers Excel géants d'Odoo tous les matins pour alimenter ses rapports d'analyse PowerBI.",
         solution: "Implémentation d'un contrôleur web OData dans Odoo. Il expose les flux de données financières (lignes de facturation, comptabilité) de manière paginée et optimisée, permettant à PowerBI d'interroger directement la base de données de manière sécurisée.",
         results: [
@@ -623,7 +641,7 @@ export class MrpGanttRenderer extends Component {
     },
     {
         id: 19,
-        title: "Déploiement Kubernetes Haute Disponibilité",
+        title: "Déploiement Odoo Kubernetes Haute Disponibilité",
         category: "sys",
         categoryLabel: "Performance & DevOps",
         version: "v17",
@@ -632,6 +650,7 @@ export class MrpGanttRenderer extends Component {
         impact: "99.99% Uptime",
         impactLabel: "Haute Disponibilité",
         tags: ["Kubernetes", "Docker", "Redis", "PostgreSQL Clustering"],
+        githubFolder: "projet_31_deploiement_odoo_kubernetes_haute_disponibilite",
         problem: "Une plateforme Odoo e-commerce subissait régulièrement des interruptions lors de fortes charges de trafic. Le serveur Odoo unique (monolithique) était un point de défaillance unique.",
         solution: "Refactoring d'Odoo en mode stateless (sans état local) avec des conteneurs Docker exécutés sur Kubernetes. Les sessions utilisateurs sont stockées sur Redis, et les fichiers statiques sur un stockage partagé S3. Base PostgreSQL configurée avec réplication maître-esclave.",
         results: [
@@ -673,6 +692,7 @@ spec:
         impact: "Zéro Papier",
         impactLabel: "Processus RH optimisé",
         tags: ["HR", "Validation Workflow", "Fleet Integration", "QWeb PDF"],
+        githubFolder: "projet-gestion_mission",
         problem: "La gestion des déplacements des techniciens de maintenance s'effectuait par formulaires papier, entraînant des retards dans l'attribution des véhicules, le calcul des indemnités journalières et la signature des ordres de mission.",
         solution: "Création d'un module RH complet liant les demandes de déplacement au module Odoo Fleet. Intègre un workflow de validation hiérarchique, un suivi des assurances voyage, un contrôle des cartes de carburant et la génération automatique d'ordres de mission officiels en PDF QWeb.",
         results: [
@@ -738,7 +758,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     catFilters.addEventListener("click", (e) => {
         if (e.target.classList.contains("filter-btn")) {
-            // Update active state in UI
             catFilters.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
             e.target.classList.add("active");
             
@@ -749,7 +768,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     verFilters.addEventListener("click", (e) => {
         if (e.target.classList.contains("filter-btn")) {
-            // Update active state in UI
             verFilters.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
             e.target.classList.add("active");
             
@@ -773,13 +791,11 @@ document.addEventListener("DOMContentLoaded", () => {
         renderProjects();
     });
 
-    // Close Modal
     modalClose.addEventListener("click", closeModal);
     modal.addEventListener("click", (e) => {
         if (e.target === modal) closeModal();
     });
     
-    // ESC key closes modal
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && modal.classList.contains("show")) {
             closeModal();
@@ -806,10 +822,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return matchesCategory && matchesVersion && matchesSearch;
         });
 
-        // Update count badge
         countBadge.textContent = filtered.length;
-
-        // Reset grid content
         grid.innerHTML = "";
 
         if (filtered.length === 0) {
@@ -844,7 +857,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 grid.appendChild(card);
             });
 
-            // Bind click to detail buttons
             grid.querySelectorAll(".btn-card-detail").forEach(btn => {
                 btn.addEventListener("click", (e) => {
                     const id = parseInt(e.target.dataset.id);
@@ -872,6 +884,11 @@ document.addEventListener("DOMContentLoaded", () => {
             <h2 class="modal-project-title">${proj.title}</h2>
             <p class="modal-impact-banner">🎯 <strong>Impact clé :</strong> ${proj.impact} (${proj.impactLabel})</p>
             
+            <a href="https://github.com/davidzoro9/portfolio_odoo/tree/main/${proj.githubFolder}" target="_blank" class="btn btn-primary modal-github-btn" style="margin-bottom: 24px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 0.9rem;">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:inline-block; vertical-align:middle;"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                Voir le code source complet sur GitHub
+            </a>
+
             <div class="modal-grid-content">
                 <div class="modal-text-section">
                     <h4>Le Problème</h4>
@@ -895,7 +912,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
 
         modal.classList.add("show");
-        document.body.style.overflow = "hidden"; // Prevent scrolling behind modal
+        document.body.style.overflow = "hidden";
         modal.setAttribute("aria-hidden", "false");
     }
 
@@ -905,7 +922,6 @@ document.addEventListener("DOMContentLoaded", () => {
         modal.setAttribute("aria-hidden", "true");
     }
 
-    // Prefill form with selected architecture values
     const configBtn = document.getElementById("prefill-contact-config");
     if (configBtn) {
         configBtn.addEventListener("click", () => {
@@ -924,7 +940,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Form submission simulation
     const contactForm = document.getElementById("contact-form");
     const successMsg = document.getElementById("form-success-msg");
 
@@ -945,7 +960,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Interactive configurator pricing & specs engine
     const coreCheckboxes = document.querySelectorAll('.module-selector-grid input[type="checkbox"]');
     const customCheckboxes = document.querySelectorAll('.custom-features-list input[type="checkbox"]');
     
