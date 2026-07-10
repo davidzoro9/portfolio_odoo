@@ -1,0 +1,12 @@
+.git
+.gitignore
+.vscode
+.agents
+*.md
+*.pdf
+.gemini
+Dockerfile
+docker-compose.yml
+__pycache__/
+*.pyc
+*.pyo

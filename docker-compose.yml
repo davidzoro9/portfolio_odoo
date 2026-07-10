@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  portfolio-odoo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: portfolio_odoo_server
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  angular-showcase:
+    build:
+      context: ../angular_projets
+      dockerfile: Dockerfile
+    container_name: angular_projects_server
+    ports:
+      - "4200:80"
+    restart: unless-stopped
